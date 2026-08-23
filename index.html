@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168447">
+  <title>ChatX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🔐</div>
+        <h1>ChatX</h1>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" id="encryptTab">🔐 Encrypt</button>
+      <button class="tab" id="decryptTab">🔓 Decrypt</button>
+    </div>
+
+    <!-- Encrypt -->
+    <section class="section active" id="encryptSection">
+      <div class="field">
+        <label for="messageInput">Message</label>
+        <textarea id="messageInput" maxlength="2000" placeholder="Type your message here..."></textarea>
+        <div class="count" id="charCount">0 / 2000</div>
+      </div>
+
+      <div class="field">
+        <label for="encryptPassword">Password</label>
+        <div class="password-box">
+          <input type="password" id="encryptPassword" placeholder="Enter password">
+          <button type="button" class="eye" onclick="togglePassword('encryptPassword', this)">👁</button>
+        </div>
+      </div>
+
+      <button class="main-btn" id="encryptBtn">🔐 Encrypt</button>
+
+      <div class="result">
+        <div class="result-title">
+          <label>Encrypted Message</label>
+          <button class="copy-btn" id="copyEncryptBtn">📋 Copy</button>
+        </div>
+        <textarea id="encryptedOutput" readonly placeholder="Encrypted message will appear here..."></textarea>
+        <button class="whatsapp-btn" id="whatsappBtn">🟢 Share on WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- Decrypt -->
+    <section class="section" id="decryptSection">
+      <div class="field">
+        <label for="encryptedInput">Encrypted Message</label>
+        <textarea id="encryptedInput" placeholder="Paste encrypted message here..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="decryptPassword">Password</label>
+        <div class="password-box">
+          <input type="password" id="decryptPassword" placeholder="Enter password">
+          <button type="button" class="eye" onclick="togglePassword('decryptPassword', this)">👁</button>
+        </div>
+      </div>
+
+      <button class="main-btn" id="decryptBtn">🔓 Decrypt</button>
+
+      <div class="result">
+        <div class="result-title">
+          <label>Decrypted Message</label>
+          <button class="copy-btn" id="copyDecryptBtn">📋 Copy</button>
+        </div>
+        <textarea id="decryptedOutput" readonly placeholder="Original message will appear here..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

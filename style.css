@@ -1,0 +1,228 @@
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#f4f7f5;
+  color:#17221b;
+  padding:20px;
+}
+
+.app{
+  width:100%;
+  max-width:600px;
+  margin:0 auto;
+  background:#ffffff;
+  border:1px solid #dce9e1;
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(22,132,71,.08);
+}
+
+.header{
+  padding-bottom:20px;
+  border-bottom:1px solid #e5eee8;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo{
+  width:45px;
+  height:45px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#168447;
+  color:white;
+  border-radius:12px;
+  font-size:20px;
+}
+
+.brand h1{
+  color:#168447;
+  font-size:28px;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  background:#eef5f0;
+  padding:5px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.tab{
+  flex:1;
+  padding:13px;
+  border:0;
+  background:transparent;
+  border-radius:9px;
+  color:#526158;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.tab.active{
+  background:#168447;
+  color:#fff;
+}
+
+.section{
+  display:none;
+}
+
+.section.active{
+  display:block;
+}
+
+.field{
+  margin-bottom:18px;
+}
+
+label{
+  display:block;
+  color:#20653b;
+  font-weight:bold;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+textarea,input{
+  width:100%;
+  border:1px solid #c9dbcf;
+  border-radius:12px;
+  background:#fff;
+  padding:14px;
+  color:#1b2920;
+  font-size:15px;
+  outline:none;
+}
+
+textarea{
+  min-height:130px;
+  resize:vertical;
+  line-height:1.5;
+}
+
+textarea:focus,input:focus{
+  border-color:#168447;
+  box-shadow:0 0 0 3px rgba(22,132,71,.10);
+}
+
+.count{
+  text-align:right;
+  font-size:12px;
+  color:#78857d;
+  margin-top:5px;
+}
+
+.password-box{
+  position:relative;
+}
+
+.password-box input{
+  padding-right:50px;
+}
+
+.eye{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:transparent;
+  font-size:17px;
+  cursor:pointer;
+}
+
+.main-btn,.whatsapp-btn{
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.main-btn{
+  background:#168447;
+  color:white;
+}
+
+.main-btn:hover{
+  background:#126c3a;
+}
+
+.result{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid #e5eee8;
+}
+
+.result-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.copy-btn{
+  border:1px solid #b9d7c3;
+  background:#f4faf6;
+  color:#168447;
+  padding:8px 12px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#encryptedOutput{
+  font-family:monospace;
+  font-size:12px;
+  background:#f8fbf9;
+}
+
+#decryptedOutput{
+  background:#f8fbf9;
+}
+
+.whatsapp-btn{
+  margin-top:12px;
+  background:#25D366;
+  color:white;
+}
+
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%) translateY(100px);
+  opacity:0;
+  background:#168447;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:10px;
+  transition:.3s;
+  z-index:100;
+}
+
+#toast.show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+}
+
+@media(max-width:480px){
+  body{padding:10px;}
+  .app{padding:18px;border-radius:16px;}
+}
